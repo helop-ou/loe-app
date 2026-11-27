@@ -222,6 +222,10 @@ what Loe asks ESTER: availability, covers and summaries (see
 [Library](library.md#turning-ester-off)). It is the one thing outside the
 phone that changes what Loe does, and it can only make Loe ask less.
 
+Exporting the shelves ([Library](library.md#export)) makes its file on the
+phone and hands it to the system's share sheet. Where it goes from there is
+the reader's choice, and Loe sends it nowhere.
+
 The Privacy page, under About in Settings (`PrivacyView`), tells the reader
 all of this in plain words. Change it with this section, so the two never
 disagree.
