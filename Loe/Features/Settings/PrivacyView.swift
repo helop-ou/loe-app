@@ -19,7 +19,7 @@ struct PrivacyContent: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("What stays with you")
                 .loeHeading(.section)
-            Text("Your shelves, ratings, pages, cover photos, tastes and libraries are kept on this phone and in your own iCloud. There's no Loe account and no Loe server.")
+            Text("Your shelves, ratings, reviews, pages, cover photos, tastes and libraries are kept on this phone and in your own iCloud. There's no Loe account and no Loe server.")
             Text("Loe has no ads, no analytics and no tracking.")
 
             Text("What Loe sends, and where")
