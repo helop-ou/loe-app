@@ -106,6 +106,9 @@ struct BookView: View {
                 if book != nil || !enteredByHand {
                     ShelfControls(work: shown, edition: newest, book: book)
                 }
+                if let book {
+                    ReviewSection(book: book)
+                }
                 if let tags = details?.tags, !tags.isEmpty {
                     BookTagList(tags: tags)
                 }

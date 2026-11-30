@@ -9,6 +9,7 @@ struct ShelfControls: View {
     let book: ShelvedBook?
 
     @Environment(\.modelContext) private var context
+    @Query private var reviews: [Review]
     @State private var editingPage = false
     @State private var confirmsRemoval = false
 
@@ -47,10 +48,10 @@ struct ShelfControls: View {
                 PageSheet(book: book)
             }
             .confirmationDialog("Remove this book?", isPresented: $confirmsRemoval, titleVisibility: .visible) {
-                Button("Remove", role: .destructive) { context.delete(book) }
+                Button("Remove", role: .destructive) { try? ShelvedBook.remove(book, in: context) }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Its rating, page, dates and cover photo go too. This can't be undone.")
+                Text("Its rating, page, dates, review and cover photo go too. This can't be undone.")
             }
         } else {
             shelfMenu(current: nil) {
@@ -80,10 +81,10 @@ struct ShelfControls: View {
             if let current {
                 Divider()
                 Button(role: .destructive) {
-                    if current.keepsSomethingOfTheReaders {
+                    if current.keepsSomethingOfTheReaders(among: reviews) {
                         confirmsRemoval = true
                     } else {
-                        context.delete(current)
+                        try? ShelvedBook.remove(current, in: context)
                     }
                 } label: {
                     Text("Remove from shelves")
