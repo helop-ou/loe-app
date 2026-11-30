@@ -3601,12 +3601,12 @@
         }
       }
     },
-    "Your shelves, ratings, pages, cover photos, tastes and libraries are kept on this phone and in your own iCloud. There's no Loe account and no Loe server.": {
+    "Your shelves, ratings, reviews, pages, cover photos, tastes and libraries are kept on this phone and in your own iCloud. There's no Loe account and no Loe server.": {
       "localizations": {
         "et": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sinu riiulid, hinnangud, leheküljed, kaanefotod, maitsed ja raamatukogud hoitakse selles telefonis ja sinu enda iCloudis. Loel pole kontot ega serverit."
+            "value": "Sinu riiulid, hinnangud, arvustused, leheküljed, kaanefotod, maitsed ja raamatukogud hoitakse selles telefonis ja sinu enda iCloudis. Loel pole kontot ega serverit."
           }
         }
       }
