@@ -1,8 +1,9 @@
 import Foundation
 
-/// Searches Open Library for books the catalogue doesn't have, and asks it what
-/// one of them is about when its page opens. It sends the search text or the
-/// book's work key and nothing else: no cookies, no account, and answers are kept
+/// Searches Open Library for books the catalogue doesn't have, asks it what one of
+/// them is about when its page opens, and looks for a translation's original when
+/// the reader taps its title. It sends the search text or the book's work key and
+/// nothing else: no cookies, no account, and answers are kept
 /// in memory only. See docs/catalogue.md, "Books from abroad".
 actor OpenLibrary {
     /// How long typing has to pause before Open Library is asked. Open Library
@@ -102,6 +103,12 @@ actor OpenLibrary {
         let books = OpenLibraryBook.books(in: try JSONDecoder().decode(OpenLibrarySearchResponse.self, from: data))
         answers[key] = books
         return books
+    }
+
+    /// The book a translation was made from, or nil when Open Library has no such
+    /// book. It is one more search, so its answer is kept like any other.
+    func book(for original: OriginalQuestion) async throws -> OpenLibraryBook? {
+        try await search(original.text).lazy.compactMap { $0.asOriginal(original) }.first
     }
 
     /// The work's own record. Nil for a key that isn't a work's, so nothing a

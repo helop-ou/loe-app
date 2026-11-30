@@ -76,6 +76,18 @@ struct JourneyCatalogueTests {
         #expect(details.sameAuthorIsInEstonian)
     }
 
+    /// The journeys tap two originals the catalogue doesn't hold: the stubbed Open
+    /// Library has „Ave Maria“'s, and nobody has „Marslane“'s.
+    @Test(arguments: [("ave maria", "Project Hail Mary"), ("marslane", nil)])
+    func aTranslationsOriginalIsLookedForOnOpenLibrary(translation: String, original: String?) async throws {
+        try #require(NetworkStub.isOn)
+        let details = try await catalogue.details(for: found(translation))
+        #expect(details.original == nil)
+        let newest = try #require(details.editions.first)
+        let question = try #require(OriginalQuestion(of: newest))
+        #expect(try await OpenLibrary.live.book(for: question)?.title == original)
+    }
+
     @Test func itHoldsTheISBNTheSearchJourneyTypes() async throws {
         #expect(try await !catalogue.search("978-9949-633-28-9").isEmpty)
     }
