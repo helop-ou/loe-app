@@ -14,9 +14,9 @@ struct StoredNamesTests {
         return text.split(separator: "\n", omittingEmptySubsequences: true).map(String.init)
     }
 
-    @Test func theSyncedModelsAreThreeEntities() {
+    @Test func theSyncedModelsAreFourEntities() {
         let names = Schema(LibraryStore.models).entities.map(\.name).sorted()
-        #expect(names == ["ChosenPlace", "ShelvedBook", "Taste"])
+        #expect(names == ["ChosenPlace", "Review", "ShelvedBook", "Taste"])
     }
 
     @Test func theSyncedModelsAreTheOnesWrittenDown() throws {
@@ -46,6 +46,10 @@ struct StoredNamesTests {
         #expect(Genre.allCases.map(\.rawValue) == [
             "crime", "thriller", "psychological", "romance", "drama", "historical",
             "fantasy", "scienceFiction", "horror", "humour", "poetry", "youngAdult",
+        ])
+        #expect(ReviewQuestion.allCases.map(\.rawValue) == ["feeling", "ending", "recommend"])
+        #expect(ReviewChoice.allCases.map(\.rawValue) == [
+            "moving", "gripping", "funny", "thoughtProvoking", "sombre", "cosy", "yes", "aLittle", "no", "maybe",
         ])
     }
 
@@ -100,6 +104,16 @@ struct StoredNamesTests {
             context.insert(book)
             context.insert(Taste(genre: .poetry, now: Self.monday.addingTimeInterval(1)))
             context.insert(ChosenPlace(place: .apollo, position: 2.5, now: Self.monday.addingTimeInterval(2)))
+            let review = Review(about: book, answers: ReviewAnswers(), text: "")
+            review.reviewID = "review-9"
+            review.workKey = "work-10"
+            review.erbID = "erb-11"
+            review.openLibraryKey = "/works/OL12W"
+            review.answersJSON = #"{"ending":["no"]}"#
+            review.text = "Arno ja Teele"
+            review.writtenAt = Self.monday.addingTimeInterval(3)
+            review.editedAt = Self.monday.addingTimeInterval(4)
+            context.insert(review)
             try context.save()
         }
 
@@ -137,5 +151,15 @@ struct StoredNamesTests {
         #expect(chosen.placeID == "shop.apollo")
         #expect(chosen.position == 2.5)
         #expect(chosen.addedAt == Self.monday.addingTimeInterval(2))
+
+        let review = try #require(try context.fetch(FetchDescriptor<Review>()).first)
+        #expect(review.reviewID == "review-9")
+        #expect(review.workKey == "work-10")
+        #expect(review.erbID == "erb-11")
+        #expect(review.openLibraryKey == "/works/OL12W")
+        #expect(review.answersJSON == #"{"ending":["no"]}"#)
+        #expect(review.text == "Arno ja Teele")
+        #expect(review.writtenAt == Self.monday.addingTimeInterval(3))
+        #expect(review.editedAt == Self.monday.addingTimeInterval(4))
     }
 }

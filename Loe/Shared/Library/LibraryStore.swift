@@ -5,7 +5,7 @@ import SwiftData
 /// The reader's shelves on disk, synced through their own iCloud when the app is
 /// signed for it.
 enum LibraryStore {
-    static let models: [any PersistentModel.Type] = [ShelvedBook.self, Taste.self, ChosenPlace.self]
+    static let models: [any PersistentModel.Type] = [ShelvedBook.self, Taste.self, ChosenPlace.self, Review.self]
     /// The container in Loe.entitlements, which SwiftData picks for `.automatic`.
     static let cloudKitContainer = "iCloud.ee.helop.loe"
 
