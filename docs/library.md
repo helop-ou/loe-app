@@ -1,8 +1,8 @@
 # Library
 
-The reader's shelves: which books are on which shelf, ratings, and how far
-through a book they are. It is the only data Loe makes, and it never leaves the
-reader's phone and their own iCloud.
+The reader's shelves: which books are on which shelf, ratings, how far
+through a book they are, and what they thought of it. It is the only data Loe
+makes, and it never leaves the reader's phone and their own iCloud.
 
 ## Storage and sync
 
@@ -404,7 +404,8 @@ stop without an update.
 - Ratings are one to five stars, or none. The page stays between zero and the
   page count.
 - Removing a book asks first when it keeps something of the reader's: a
-  rating, a page, a cover photo, when it was read, or a book entered by hand.
+  rating, a page, a cover photo, when it was read, a review, or a book entered
+  by hand.
   A book that is only on a shelf has nothing to lose, so it is removed at once.
 
 Two devices that shelve the same book while apart each make a record for it,
@@ -427,6 +428,40 @@ when that record is deleted. `ShelvedBookMergingTests` covers these rules, and
 `DuplicateBooksJourneyTests` launches with `-duplicateBooks YES`, which puts
 two records of one book in an empty in-memory library, to see them open as
 one.
+
+## Reviews
+
+Once a book is on Read, its page offers "Write a review".
+[`Review`](../Loe/Shared/Library/Review.swift) keeps it, synced like the
+shelves, and the sheet says that only the reader sees it.
+
+- **What it asks.** Three questions, each answered with a tap and each
+  optional: what the book was like (any of moving, gripping, funny,
+  thought-provoking, sombre and cosy), whether the ending surprised them (yes,
+  a little or no), and whether they would recommend it (yes, maybe or no).
+  Then their own words. Tapping an answer again takes it back. Save waits
+  until something is said.
+- **What the page shows.** Each question that has an answer, with the answer,
+  then the reader's words and the day the review was written, with Edit. A
+  review stays on the page whatever shelf the book moves to.
+- **How the answers are kept.** By question and choice ID, as JSON in
+  `answersJSON`, never as the words shown
+  ([`ReviewAnswers`](../Loe/Shared/Library/ReviewAnswers.swift)). A question
+  can be reworded or translated and its answers stay, and a new question needs
+  no new synced field. Never change an ID. Questions and choices this version
+  does not know are kept as they are.
+- **A record of its own.** A review is not part of `ShelvedBook` and has no
+  relationship to it, so it can be shared or published on its own later. It
+  has an ID of its own (`reviewID`) and finds its book by the keys it copied
+  when it was written: the work key, the ESTER record and the Open Library
+  work, as two records of one book match. So it outlives a merge of
+  duplicates that deletes the record it was written on. A book entered by
+  hand is found only by its own key.
+- **Two devices.** Two devices that each write a review of one book while
+  apart leave two. The page shows and edits the one edited last, and deleting
+  the review deletes both, so the other does not take its place.
+- **Removing the book.** A book with a review asks before it is removed, and
+  its reviews go with it.
 
 ## Export
 
@@ -473,7 +508,9 @@ and `ExportJourneyTests` sees the share sheet handed the file.
 and `TasteTests` cover the rules on an in-memory store, `ReadingDatesTests`
 the rules for the dates, `CloudSyncTests` the
 iCloud status, and `AddBookJourneyTests` adds, edits and removes a book by
-hand in the app. `StoredNamesTests` pins every stored name and raw value of
+hand in the app. `ReviewTests` covers the rules for reviews,
+`ReviewSnapshotTests` draws one on a book's page, and `ReviewJourneyTests`
+writes, changes and deletes one in the app. `StoredNamesTests` pins every stored name and raw value of
 the synced models and reads them back from a store on disk, so a rename fails
 a test instead of reaching iCloud.
 
