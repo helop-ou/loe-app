@@ -15,11 +15,14 @@ nonisolated struct OpenLibraryRecord: Hashable, Sendable {
 /// English books published abroad. See docs/catalogue.md, "Books from abroad".
 nonisolated struct OpenLibraryBook: Hashable, Sendable, Identifiable {
     let record: OpenLibraryRecord
-    let title: String
+    var title: String
     let authors: [String]
     var year: Int?
     var pages: Int?
     var language: String?
+    /// The work's own title, where Open Library has the book under another than
+    /// the one shown.
+    var workTitle: String?
 
     var id: String { record.workKey }
 
@@ -38,6 +41,20 @@ nonisolated struct OpenLibraryBook: Hashable, Sendable, Identifiable {
     /// Every way this book can be written. See `SameBook`.
     var sameBookKeys: Set<String> {
         SameBook.keys(title: title, leadAuthor: authors.first)
+    }
+
+    /// This book as the original a translation names, or nil when it is another
+    /// book: the same title and lead author, as `SameBook` compares them. A work is
+    /// shown under its English edition's title, which need not be the one it first
+    /// came out under, so the work's own title counts too, and the book then goes
+    /// by it: the Philosopher's Stone, not the Sorcerer's.
+    func asOriginal(_ original: OriginalQuestion) -> OpenLibraryBook? {
+        let wanted = SameBook.keys(title: original.title, leadAuthor: original.leadAuthor)
+        if !wanted.isDisjoint(with: sameBookKeys) { return self }
+        guard let workTitle, !wanted.isDisjoint(with: SameBook.keys(title: workTitle, leadAuthor: authors.first)) else { return nil }
+        var book = self
+        book.title = workTitle
+        return book
     }
 
     /// The books in an answer, each once. Open Library often has one book as several
@@ -73,14 +90,16 @@ nonisolated struct OpenLibraryBook: Hashable, Sendable, Identifiable {
         let shown = edition.map { (title: $0.title?.trimmed ?? "", subtitle: $0.subtitle?.trimmed) }
         let isbn = edition?.isbn?.lazy.compactMap { CatalogueQuery.isbn13($0) }.first
         let languages = edition?.language ?? []
+        let title = displayTitle(work: work, edition: shown)
         let book = OpenLibraryBook(
             // The work's own cover can be another book's, so the edition shown comes first.
             record: OpenLibraryRecord(workKey: key, isbn: isbn, coverID: edition?.coverID ?? doc.coverID),
-            title: displayTitle(work: work, edition: shown),
+            title: title,
             authors: (doc.authors ?? []).map(\.trimmed).filter { !$0.isEmpty },
             year: doc.firstPublishYear,
             pages: doc.pages.flatMap { $0 > 0 ? $0 : nil },
-            language: languages.contains("eng") ? "eng" : languages.first
+            language: languages.contains("eng") ? "eng" : languages.first,
+            workTitle: joined(work.title, work.subtitle) == title ? nil : joined(work.title, work.subtitle)
         )
         return (book, isFiledUnderAnother(work: work, edition: shown))
     }

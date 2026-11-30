@@ -1,0 +1,123 @@
+{
+ "numFound": 23,
+ "start": 0,
+ "numFoundExact": true,
+ "num_found": 23,
+ "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+ "q": "Harry Potter and the philosopher's stone J. K. Rowling",
+ "offset": null,
+ "docs": [
+  {
+   "author_name": [
+    "J. K. Rowling"
+   ],
+   "cover_i": 15155833,
+   "first_publish_year": 1997,
+   "key": "/works/OL82563W",
+   "number_of_pages_median": 302,
+   "title": "Harry Potter and the Philosopher's Stone",
+   "editions": {
+    "numFound": 401,
+    "start": 0,
+    "numFoundExact": true,
+    "docs": [
+     {
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "cover_i": 15277787,
+      "language": [
+       "eng"
+      ],
+      "isbn": [
+       "9780545582889",
+       "0545582881"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "author_name": [
+    "J. K. Rowling"
+   ],
+   "cover_i": 10580435,
+   "first_publish_year": 1999,
+   "key": "/works/OL82536W",
+   "number_of_pages_median": 416,
+   "title": "Harry Potter and the Prisoner of Azkaban",
+   "editions": {
+    "numFound": 279,
+    "start": 0,
+    "numFoundExact": true,
+    "docs": [
+     {
+      "title": "Harry Potter and the Prisoner of Azkaban (Harry Potter, Book 3)",
+      "cover_i": 14656700,
+      "language": [
+       "eng"
+      ],
+      "isbn": [
+       "9781338878943",
+       "1338878948"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "author_name": [
+    "J. K. Rowling"
+   ],
+   "cover_i": 8457523,
+   "first_publish_year": 1999,
+   "key": "/works/OL14981609W",
+   "number_of_pages_median": 3442,
+   "title": "Harry Potter (series) 1-7",
+   "editions": {
+    "numFound": 16,
+    "start": 0,
+    "numFoundExact": true,
+    "docs": [
+     {
+      "title": "The Complete Harry Potter Collection (Books 1-7)",
+      "cover_i": 13761422,
+      "language": [
+       "eng"
+      ],
+      "isbn": [
+       "9780747594567",
+       "0747594562"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "author_name": [
+    "J. K. Rowling"
+   ],
+   "cover_i": 7278006,
+   "first_publish_year": 1999,
+   "key": "/works/OL16817116W",
+   "title": "Harry Potter and the Philosopher's Stone [1/2]",
+   "editions": {
+    "numFound": 3,
+    "start": 0,
+    "numFoundExact": true,
+    "docs": [
+     {
+      "title": "해리포터와 마법사의 돌 I",
+      "subtitle": "1/2: 1-9",
+      "cover_i": 7278006,
+      "language": [
+       "kor"
+      ],
+      "isbn": [
+       "9788983920683",
+       "8983920688"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
