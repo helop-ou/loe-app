@@ -141,6 +141,16 @@
         }
       }
     },
+    "A little": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Natuke"
+          }
+        }
+      }
+    },
     "A private reading tracker for Estonian and English books. No account, no ads, no tracking.": {
       "localizations": {
         "et": {
@@ -661,6 +671,16 @@
         }
       }
     },
+    "Cosy": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubane"
+          }
+        }
+      }
+    },
     "Couldn't check right now": {
       "localizations": {
         "et": {
@@ -771,6 +791,36 @@
         }
       }
     },
+    "Delete": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kustuta"
+          }
+        }
+      }
+    },
+    "Delete review": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kustuta arvustus"
+          }
+        }
+      }
+    },
+    "Delete this review?": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kas kustutada see arvustus?"
+          }
+        }
+      }
+    },
     "Descriptions": {
       "localizations": {
         "et": {
@@ -807,6 +857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sõnaraamatud"
+          }
+        }
+      }
+    },
+    "Did the ending surprise you?": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kas lõpp üllatas sind?"
           }
         }
       }
@@ -1141,12 +1201,32 @@
         }
       }
     },
+    "Funny": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naljakas"
+          }
+        }
+      }
+    },
     "Give a book you've read four or five stars, or pick what you like to read in Settings, and Loe will suggest more like it.": {
       "localizations": {
         "et": {
           "stringUnit": {
             "state": "translated",
             "value": "Anna loetud raamatule neli või viis tärni või vali seadetes, mida sulle meeldib lugeda, ja Loe soovitab sarnaseid."
+          }
+        }
+      }
+    },
+    "Gripping": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaasahaarav"
           }
         }
       }
@@ -1311,6 +1391,16 @@
         }
       }
     },
+    "In your own words": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oma sõnadega"
+          }
+        }
+      }
+    },
     "Interviews": {
       "localizations": {
         "et": {
@@ -1341,12 +1431,12 @@
         }
       }
     },
-    "Its rating, page, dates and cover photo go too. This can't be undone.": {
+    "Its rating, page, dates, review and cover photo go too. This can't be undone.": {
       "localizations": {
         "et": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaovad ka selle hinnang, lehekülg, kuupäevad ja kaanepilt. Seda ei saa tagasi võtta."
+            "value": "Kaovad ka selle hinnang, lehekülg, kuupäevad, arvustus ja kaanepilt. Seda ei saa tagasi võtta."
           }
         }
       }
@@ -1571,6 +1661,16 @@
         }
       }
     },
+    "Maybe": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mõnele"
+          }
+        }
+      }
+    },
     "Memoirs": {
       "localizations": {
         "et": {
@@ -1597,6 +1697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Veel %@ autorilt"
+          }
+        }
+      }
+    },
+    "Moving": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liigutav"
           }
         }
       }
@@ -1657,6 +1767,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Järg raamatule %@"
+          }
+        }
+      }
+    },
+    "No": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei"
           }
         }
       }
@@ -1847,6 +1967,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ainult kohapeal lugemiseks"
+          }
+        }
+      }
+    },
+    "Only you can see this. It's kept on this phone and in your own iCloud.": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seda näed ainult sina. See on selles telefonis ja sinu enda iCloudis."
           }
         }
       }
@@ -2581,6 +2711,16 @@
         }
       }
     },
+    "Sombre": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sünge"
+          }
+        }
+      }
+    },
     "Song lyrics": {
       "localizations": {
         "et": {
@@ -2891,12 +3031,32 @@
         }
       }
     },
+    "This can't be undone.": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seda ei saa tagasi võtta."
+          }
+        }
+      }
+    },
     "This is the newest edition.": {
       "localizations": {
         "et": {
           "stringUnit": {
             "state": "translated",
             "value": "See on uusim väljaanne."
+          }
+        }
+      }
+    },
+    "Thought-provoking": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mõtlemapanev"
           }
         }
       }
@@ -3151,6 +3311,16 @@
         }
       }
     },
+    "What stayed with you?": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mis sulle meelde jäi?"
+          }
+        }
+      }
+    },
     "What stays with you": {
       "localizations": {
         "et": {
@@ -3167,6 +3337,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mis jääb sinu juurde ja mida Loe kuhu saadab"
+          }
+        }
+      }
+    },
+    "What was it like?": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milline see oli?"
           }
         }
       }
@@ -3231,6 +3411,26 @@
         }
       }
     },
+    "Would you recommend it?": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kas soovitaksid seda?"
+          }
+        }
+      }
+    },
+    "Write a review": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirjuta arvustus"
+          }
+        }
+      }
+    },
     "Write to us": {
       "localizations": {
         "et": {
@@ -3241,12 +3441,32 @@
         }
       }
     },
+    "Written %@": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirjutatud %@"
+          }
+        }
+      }
+    },
     "Year": {
       "localizations": {
         "et": {
           "stringUnit": {
             "state": "translated",
             "value": "Aasta"
+          }
+        }
+      }
+    },
+    "Yes": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jah"
           }
         }
       }
@@ -3287,6 +3507,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sinu iCloud on täis"
+          }
+        }
+      }
+    },
+    "Your review": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinu arvustus"
           }
         }
       }
