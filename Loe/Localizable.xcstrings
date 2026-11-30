@@ -1551,6 +1551,16 @@
         }
       }
     },
+    "Look for it on Open Library": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otsi Open Libraryst"
+          }
+        }
+      }
+    },
     "Love poetry": {
       "localizations": {
         "et": {
@@ -1857,6 +1867,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open Libraryga ei saa praegu ühendust."
+          }
+        }
+      }
+    },
+    "Open Library doesn't have this book.": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Librarys seda raamatut pole."
           }
         }
       }
