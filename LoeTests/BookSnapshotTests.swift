@@ -35,6 +35,22 @@ struct BookSnapshotTests {
         try Snapshot.verify(page.padding(20), named: "book", look: look, on: .window)
     }
 
+    // An original the catalogue doesn't hold, as it is offered, once Open Library
+    // has answered that it has no such book, and when it could not be asked.
+    @Test(arguments: Snapshot.Look.all)
+    func anOriginalToLookForOnOpenLibrary(look: Snapshot.Look) throws {
+        let edition = CatalogueEdition(
+            id: 1, erbID: "b54543241", title: "Kääbik, ehk, Sinna ja tagasi", authors: "J. R. R. Tolkien",
+            originalTitle: "The hobbit, or There and back again", originalLanguage: "eng"
+        )
+        let cards = VStack(spacing: 20) {
+            ForEach([OriginalLookup.offered, .missing, .unreachable], id: \.self) { lookup in
+                OriginalCard(edition: edition, original: nil, lookup: lookup)
+            }
+        }
+        try Snapshot.verify(cards.padding(20), named: "book-original", look: look, on: .window)
+    }
+
     // A long description from Open Library, cut until asked for, and a short one
     // from ESTER that shows whole with nothing to ask for. The text is theirs, so
     // it stays as written whatever language Loe is in.

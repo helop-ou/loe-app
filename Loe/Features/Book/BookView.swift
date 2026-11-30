@@ -17,6 +17,10 @@ struct BookView: View {
     /// The cover Open Library or ESTER had for the book.
     @State private var foundCover: Covers.Loaded?
     @State private var description: (text: String, source: BookDescription.Source)?
+    /// The original the reader tapped, while Open Library is asked for it.
+    @State private var originalAsked: OriginalQuestion?
+    @State private var originalLookup = OriginalLookup.offered
+    @State private var openedOriginal: CatalogueWork?
     var openLibrary = OpenLibrary.live
     var covers = Covers.live
     @Query private var shelves: [ShelvedBook]
@@ -80,6 +84,13 @@ struct BookView: View {
         return art.isESTERs ? "Cover: ESTER" : "Cover: Open Library"
     }
 
+    /// What to ask Open Library for the original, once the catalogue has answered
+    /// that it doesn't hold it.
+    private var originalQuestion: OriginalQuestion? {
+        guard let details, details.original == nil else { return nil }
+        return OriginalQuestion(of: newest)
+    }
+
     private struct DescriptionRequest: Equatable {
         let abroad: OpenLibraryRecord?
         let art: CoverArt?
@@ -104,8 +115,9 @@ struct BookView: View {
                 if newest.originalTitle != nil {
                     OriginalCard(
                         edition: newest, original: details?.original,
-                        photo: details?.original.flatMap { ShelvedBook.find($0, among: shelves)?.coverPhoto }
-                    )
+                        photo: details?.original.flatMap { ShelvedBook.find($0, among: shelves)?.coverPhoto },
+                        lookup: originalQuestion == nil ? nil : originalLookup
+                    ) { originalAsked = originalQuestion }
                 }
                 if let details {
                     // With no author, a title alone would match unrelated books.
@@ -182,6 +194,24 @@ struct BookView: View {
             guard case .ready(let catalogue) = catalogue.state else { return }
             details = try? await catalogue.details(for: base)
         }
+        // Open Library is asked for the original only on a tap. The question is put
+        // down once it is answered, so coming back to the page asks nothing again.
+        .task(id: originalAsked) {
+            guard let question = originalAsked else { return }
+            originalLookup = .asking
+            let answer = await Result { try await openLibrary.book(for: question) }
+            // A page that left the screen asks again when it is back.
+            guard !Task.isCancelled else { return }
+            originalAsked = nil
+            switch answer {
+            case .success(let book?):
+                originalLookup = .offered
+                openedOriginal = book.work
+            case .success(nil): originalLookup = .missing
+            case .failure: originalLookup = .unreachable
+            }
+        }
+        .navigationDestination(item: $openedOriginal) { BookView(work: $0) }
         // What the book is about: Open Library's words for a book from abroad, and
         // ESTER's own summary for a catalogue book that has one. With no network it
         // says nothing.
@@ -318,13 +348,38 @@ struct BookHeader: View {
     }
 }
 
-/// For a translation: the language it came from, and the original when the
-/// catalogue has it.
+/// Where looking for a translation's original on Open Library stands.
+enum OriginalLookup {
+    case offered
+    case asking
+    case missing
+    case unreachable
+
+    var says: LocalizedStringKey {
+        switch self {
+        case .offered: "Look for it on Open Library"
+        case .asking: "Searching Open Library…"
+        case .missing: "Open Library doesn't have this book."
+        case .unreachable: "Open Library can't be reached right now."
+        }
+    }
+
+    /// Open Library's answer that it has no such book is kept, so asking again
+    /// would only say the same.
+    var canAsk: Bool { self == .offered || self == .unreachable }
+}
+
+/// For a translation: the language it came from, and the original. The
+/// catalogue's own opens at once, and one it doesn't hold is looked for on Open
+/// Library when the reader taps it.
 struct OriginalCard: View {
     let edition: CatalogueEdition
     let original: CatalogueWork?
     /// The reader's own photo of the original, when it is on a shelf.
     var photo: Data?
+    /// Nil when Open Library can't be asked for the original, which then is only named.
+    var lookup: OriginalLookup?
+    var onLookUp: () -> Void = {}
 
     @Environment(\.locale) private var locale
 
@@ -362,14 +417,50 @@ struct OriginalCard: View {
                 }
                 .buttonStyle(.plain)
             } else if let title = edition.originalTitle {
-                Text(title)
-                    .loeHeading(.inline, italic: true)
-                    .foregroundStyle(.loeInk)
+                if let lookup {
+                    if lookup.canAsk {
+                        Button(action: onLookUp) { asked(title, lookup) }
+                            .buttonStyle(.plain)
+                    } else {
+                        asked(title, lookup)
+                            .accessibilityElement(children: .combine)
+                    }
+                } else {
+                    Text(title)
+                        .loeHeading(.inline, italic: true)
+                        .foregroundStyle(.loeInk)
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
         .background(.loeHairline.opacity(0.5), in: .rect(cornerRadius: 18))
+    }
+
+    private func asked(_ title: String, _ lookup: OriginalLookup) -> some View {
+        HStack(spacing: 14) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .loeHeading(.inline, italic: true)
+                    .foregroundStyle(.loeInk)
+                Text(lookup.says)
+                    .font(.subheadline)
+                    .foregroundStyle(.loeSecondary)
+            }
+            .multilineTextAlignment(.leading)
+            Spacer(minLength: 0)
+            switch lookup {
+            case .asking: ProgressView()
+            case .missing: EmptyView()
+            case .offered, .unreachable:
+                Image(systemName: "magnifyingglass")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.loeSecondary)
+            }
+        }
+        .padding(12)
+        .background(.loeCard, in: .rect(cornerRadius: 14))
+        .contentShape(.rect)
     }
 }
 
