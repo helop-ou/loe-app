@@ -1911,6 +1911,16 @@
         }
       }
     },
+    "Originals": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Originaalid"
+          }
+        }
+      }
+    },
     "Other libraries in ESTER": {
       "localizations": {
         "et": {
@@ -2697,6 +2707,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jutustused"
+          }
+        }
+      }
+    },
+    "Tapping the original's title on a translated book's page asks Open Library for that book. Open Library sees its title and author. Nothing is asked until you tap.": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kui puudutad tõlkeraamatu lehel originaali pealkirja, küsib Loe seda raamatut Open Libraryst. Open Library näeb selle pealkirja ja autorit. Enne puudutamist ei küsita midagi."
           }
         }
       }
