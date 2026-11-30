@@ -199,6 +199,12 @@ edition with it. The `User-Agent` names the app and the developer's contact,
 never the reader. Loe keeps the answers in memory only, so the collected data stays
 empty here too.
 
+A translation's page names the book it was made from. When the catalogue
+doesn't hold that book, tapping its title asks Open Library's search for it,
+by the original's title and the translation's lead author (see
+[Catalogue](catalogue.md#books-from-abroad)). Nothing is sent until the tap,
+so Open Library sees it only for an original the reader asked for.
+
 A book found on Open Library asks it for the work's record as its page opens,
 for the description (see [Catalogue](catalogue.md#books-from-abroad)). Open
 Library sees which of those books was opened, from the phone's address. The
