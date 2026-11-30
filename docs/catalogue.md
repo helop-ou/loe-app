@@ -109,7 +109,8 @@ A book's page asks `Catalogue.details(for:)` for the rest of what it shows:
   corrected. When nothing matches them, the work is found by its record number
   and its page shows what the catalogue says now.
 - **The original**, for a translation: the work whose title is the edition's
-  original title, by the same lead author.
+  original title, by the same lead author. One the catalogue doesn't hold is
+  [looked for on Open Library](#books-from-abroad) when the reader taps it.
 - **Translations**, for an original: the works whose original title is this
   title, by the same lead author. This is how „Keisri hull“ finds *The czar's
   madman*, and the reverse. A book from abroad finds its translation the same
@@ -475,13 +476,36 @@ Its page also says what the book is about, when Open Library does:
   catalogue or on the phone. The tests' and the stub's descriptions are
   written for Loe, in the shapes Open Library uses.
 
+A translation's page leads the other way, to the book it was made from. Most
+originals were published abroad, so the catalogue doesn't hold them:
+
+- **When it asks.** Only when the reader taps the original's title, and only
+  once the catalogue has answered that it doesn't hold the original. Opening
+  the page sends nothing. A translation with no author is not offered it,
+  because a title alone would match unrelated books.
+- **What it sends.** The same search as above, with the original's title and
+  the translation's lead author as its text
+  ([`OriginalQuestion`](../Loe/Shared/OpenLibrary/OriginalQuestion.swift)).
+  The answer is kept in memory like any other search, a failure is not, and
+  one that says Open Library has no such book is not asked for again.
+- **Which book.** The first in the answer with that title and lead author, as
+  `SameBook` compares them. Search shows a work under its English edition's
+  title, which need not be the one it first came out under, so the work's own
+  title counts too, and the book then opens under it: *Harry Potter and the
+  Philosopher's Stone*, where Search shows the *Sorcerer's Stone*.
+  `OpenLibraryBook.asOriginal` has the rule.
+- **What the reader sees.** The book from Open Library, which lists the
+  translation it was opened from. When Open Library has no such book, or
+  can't be reached, the card says so, and only the second can be tried again.
+
 With no network, or when Open Library fails, the catalogue's results show as
 they are and the section says it can't be reached. Debug builds launched with
 `-networkStub YES` answer "halo", or the ISBN 9780345451323, with a fixed
 Halo book, and "hail mary" with *Project Hail Mary*, which the catalogue has in
-Estonian. *Project Hail Mary* has a description there and Halo has none. They
-fail any search with "offline" in it and find nothing for anything else, so
-the journeys never touch the network.
+Estonian as „Ave Maria“, so that page's original is found. *Project Hail Mary*
+has a description there and Halo has none. They fail any search with "offline"
+in it and find nothing for anything else, such as the original of „Marslane“,
+so the journeys never touch the network.
 
 ## What is kept
 
