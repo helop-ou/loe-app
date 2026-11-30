@@ -1,6 +1,14 @@
 ChosenPlace.addedAt: Date
 ChosenPlace.placeID: String
 ChosenPlace.position: Double
+Review.answersJSON: String
+Review.editedAt: Date
+Review.erbID: String
+Review.openLibraryKey: Optional<String>
+Review.reviewID: String
+Review.text: Optional<String>
+Review.workKey: String
+Review.writtenAt: Date
 ShelvedBook.addedAt: Date
 ShelvedBook.authors: Optional<String>
 ShelvedBook.coverHue: Optional<Double>
