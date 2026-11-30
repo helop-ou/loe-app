@@ -35,8 +35,8 @@ struct ChoiceChip<Label: View>: View {
     }
 }
 
-/// Two columns when both fit at their minimum width, otherwise one. The views in a
-/// row share its height, so a label on two lines keeps the row even.
+/// As many columns as fit at their minimum width, up to `maximumColumns`. The views
+/// in a row share its height, so a label on two lines keeps the row even.
 struct ChipGrid: Layout {
     let minimumColumnWidth: CGFloat
     var maximumColumns = 2
@@ -64,7 +64,7 @@ struct ChipGrid: Layout {
     }
 
     private func columns(for width: CGFloat) -> Int {
-        min(maximumColumns, width >= 2 * minimumColumnWidth + spacing ? 2 : 1)
+        min(maximumColumns, max(1, Int((width + spacing) / (minimumColumnWidth + spacing))))
     }
 
     private func columnWidth(_ width: CGFloat, _ columns: Int) -> CGFloat {
