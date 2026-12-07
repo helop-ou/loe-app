@@ -20,6 +20,7 @@ struct PrivacyContent: View {
             Text("What stays with you")
                 .loeHeading(.section)
             Text("Your shelves, ratings, reviews, pages, cover photos, tastes and libraries are kept on this phone and in your own iCloud. There's no Loe account and no Loe server.")
+            Text("When you share a review, Loe makes its picture on this phone, and it goes only where you send it.")
             Text("Loe has no ads, no analytics and no tracking.")
 
             Text("What Loe sends, and where")

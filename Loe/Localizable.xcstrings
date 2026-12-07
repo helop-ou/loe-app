@@ -3391,6 +3391,16 @@
         }
       }
     },
+    "When you share a review, Loe makes its picture on this phone, and it goes only where you send it.": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kui jagad arvustust, teeb Loe selle pildi selles telefonis ja see läheb ainult sinna, kuhu selle saadad."
+          }
+        }
+      }
+    },
     "When you stop typing, Loe asks Open Library about what you typed. It asks about an ISBN, typed or scanned, only when the catalogue doesn't have the book. Open Library, run by the Internet Archive, sees what you searched for.": {
       "localizations": {
         "et": {
