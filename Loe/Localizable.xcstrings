@@ -1601,6 +1601,16 @@
         }
       }
     },
+    "Loe makes the picture on this phone. It goes only where you send it.": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loe teeb pildi selles telefonis. See läheb ainult sinna, kuhu selle saadad."
+          }
+        }
+      }
+    },
     "Loe needs an update": {
       "localizations": {
         "et": {
@@ -2621,6 +2631,26 @@
         }
       }
     },
+    "Share": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaga"
+          }
+        }
+      }
+    },
+    "Share your review": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaga oma arvustust"
+          }
+        }
+      }
+    },
     "Shares themes with %@": {
       "localizations": {
         "et": {
@@ -2817,6 +2847,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Soovitusteks on vaja kataloogi"
+          }
+        }
+      }
+    },
+    "Surprising ending": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üllatav lõpp"
           }
         }
       }
@@ -3407,6 +3447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Töövihikud"
+          }
+        }
+      }
+    },
+    "Would recommend": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soovitaksin"
           }
         }
       }

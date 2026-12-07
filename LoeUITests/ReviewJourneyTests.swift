@@ -1,7 +1,7 @@
 import XCTest
 
 /// Writes a review of a book that was read, changes it, deletes it, and sees it
-/// go with the book.
+/// go with the book. Shares one as a picture.
 final class ReviewJourneyTests: JourneyTestCase {
     @MainActor
     private func card(containing text: String, in app: XCUIApplication) -> XCUIElement {
@@ -97,5 +97,55 @@ final class ReviewJourneyTests: JourneyTestCase {
         app.buttons["Read"].firstMatch.tap()
         XCTAssertTrue(write.waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["Your review"].exists)
+    }
+
+    /// Shares a review as a picture: a look at it first, then the system's share
+    /// sheet, handed the picture under the book's title.
+    @MainActor
+    func testSharesAReviewAsAPicture() {
+        let app = launch()
+
+        app.tabBars.buttons["Search"].tap()
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("keisri hull")
+        let result = app.staticTexts["Keisri hull"].firstMatch
+        XCTAssertTrue(result.waitForExistence(timeout: 5))
+        result.tap()
+        let add = app.buttons["Add to shelf"]
+        XCTAssertTrue(add.waitForExistence(timeout: 5))
+        add.tap()
+        app.buttons["Read"].firstMatch.tap()
+        let write = app.buttons["Write a review"]
+        XCTAssertTrue(write.waitForExistence(timeout: 5))
+        write.tap()
+        let save = app.buttons["Save"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        app.buttons["review.feeling.funny"].tap()
+        app.buttons["review.recommend.maybe"].tap()
+        let words = app.descendants(matching: .any)["review.words"]
+        words.tap()
+        words.typeText("Toots, most of all.")
+        save.tap()
+
+        let share = app.buttons["Share"]
+        XCTAssertTrue(share.waitForExistence(timeout: 5))
+        share.tap()
+
+        // The picture shows the book and the review, before it goes anywhere.
+        XCTAssertTrue(app.navigationBars["Share your review"].waitForExistence(timeout: 5))
+        XCTAssertTrue(card(containing: "Toots, most of all.", in: app).exists)
+        XCTAssertTrue(app.staticTexts["Would recommend"].exists)
+        XCTAssertTrue(app.staticTexts["Maybe"].exists)
+        let send = app.buttons["review.picture.share"]
+        XCTAssertTrue(send.waitForExistence(timeout: 5))
+        attach("review-share", app)
+        send.tap()
+
+        // The share sheet names what it was handed. Its actions are drawn by
+        // another process and never reach the app's elements.
+        XCTAssertTrue(app.navigationBars["Keisri hull"].waitForExistence(timeout: 10))
+        attach("review-share-sheet", app)
     }
 }
