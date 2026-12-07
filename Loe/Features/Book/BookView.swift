@@ -8,7 +8,6 @@ struct BookView: View {
 
     @Environment(CatalogueStore.self) private var catalogue
     @Environment(\.asksESTER) private var asksESTER
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @State private var details: Catalogue.Details?
@@ -166,13 +165,8 @@ struct BookView: View {
             .padding(.vertical, 12)
         }
         .background {
-            // A book's own page takes a soft wash of its cover's colour.
-            if let wash = (book?.coverSample ?? foundCover?.sample).flatMap({ CoverWash.color($0, dark: colorScheme == .dark, surface: .page) }) {
-                LinearGradient(colors: [wash, .loeBackground], startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.55))
-                    .ignoresSafeArea()
-            } else {
-                Color.loeBackground.ignoresSafeArea()
-            }
+            PageWash(sample: book?.coverSample ?? foundCover?.sample)
+                .ignoresSafeArea()
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
