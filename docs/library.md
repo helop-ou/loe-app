@@ -442,8 +442,8 @@ shelves, and the sheet says that only the reader sees it.
   Then their own words. Tapping an answer again takes it back. Save waits
   until something is said.
 - **What the page shows.** Each question that has an answer, with the answer,
-  then the reader's words and the day the review was written, with Edit. A
-  review stays on the page whatever shelf the book moves to.
+  then the reader's words and the day the review was written, with Share and
+  Edit. A review stays on the page whatever shelf the book moves to.
 - **How the answers are kept.** By question and choice ID, as JSON in
   `answersJSON`, never as the words shown
   ([`ReviewAnswers`](../Loe/Shared/Library/ReviewAnswers.swift)). A question
@@ -462,6 +462,38 @@ shelves, and the sheet says that only the reader sees it.
   the review deletes both, so the other does not take its place.
 - **Removing the book.** A book with a review asks before it is removed, and
   its reviews go with it.
+
+## Sharing a review
+
+A review on a book's page has Share beside Edit. It opens the picture of the
+review, to look at before it goes anywhere, with Share under it, which hands
+the picture to the system's share sheet.
+[`ReviewShare`](../Loe/Features/Book/ReviewShare.swift) gathers what it shows
+and makes it, and `ReviewShareCard` draws it.
+
+- **What it shows.** The book's cover, title and authors, the reader's rating,
+  the feelings they picked, whether the ending surprised them, whether they
+  would recommend it, and their own words. Nothing about the reader, and no
+  date. Someone else reads it, so the two questions become "Surprising ending"
+  and "Would recommend".
+- **The cover.** The reader's photo, else the cover the phone already keeps
+  for the book from its page or a shelf, credited on the picture as it is on
+  the page. Sharing asks nobody for a cover: a book whose cover the phone
+  doesn't have shows its card. ESTER's covers are left out while ESTER is
+  [turned off](#turning-ester-off). The cover's colour washes the picture as
+  it does the page.
+- **Its shape.** 1080 by 1920 pixels, the shape of a story, as a PNG named for
+  the book. The book and the review sit in the middle, clear of what a story
+  puts over its top and bottom. Words too long for the room are set smaller,
+  from 19 points down to 15, then cut short. The reader's text size does not
+  change it, since it is a picture for someone else.
+- **Its look.** Loe's paper by day and dusk by night, as the reader has Loe,
+  in the language Loe shows.
+- **Where it goes.** Loe makes the picture on the phone and sends it nowhere
+  itself, and the Privacy page says so. The share sheet can save it to the
+  photos because the app gives a reason for adding to them
+  (`NSPhotoLibraryAddUsageDescription`). Without one, iOS leaves Save Image out
+  of the sheet.
 
 ## Export
 
@@ -510,7 +542,10 @@ the rules for the dates, `CloudSyncTests` the
 iCloud status, and `AddBookJourneyTests` adds, edits and removes a book by
 hand in the app. `ReviewTests` covers the rules for reviews,
 `ReviewSnapshotTests` draws one on a book's page, and `ReviewJourneyTests`
-writes, changes and deletes one in the app. `StoredNamesTests` pins every stored name and raw value of
+writes, changes and deletes one in the app and shares one.
+`ReviewShareTests` covers what the picture of a review shows, its size, its
+look and the reason that lets the share sheet save it, and
+`ReviewShareSnapshotTests` draws it. `StoredNamesTests` pins every stored name and raw value of
 the synced models and reads them back from a store on disk, so a rename fails
 a test instead of reaching iCloud.
 
