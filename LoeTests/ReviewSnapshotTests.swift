@@ -27,8 +27,8 @@ struct ReviewSnapshotTests {
                 answers: Self.answers((.moving, .feeling), (.thoughtProvoking, .feeling), (.aLittle, .ending), (.yes, .recommend)),
                 text: "Arno's first school year, and Toots most of all. I laughed more than I expected.",
                 writtenAt: Self.written
-            ) {}
-            ReviewCard(answers: Self.answers((.maybe, .recommend)), text: nil, writtenAt: Self.written) {}
+            ) {} onShare: {}
+            ReviewCard(answers: Self.answers((.maybe, .recommend)), text: nil, writtenAt: Self.written) {} onShare: {}
         }
         // A window, so the lines wrap at the largest text size as they do on the page.
         try Snapshot.verify(

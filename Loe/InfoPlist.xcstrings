@@ -18,6 +18,24 @@
           }
         }
       }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "comment": "Why Loe asks to add to the photos",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loe saves the picture of your review to your photos when you ask."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loe salvestab sinu arvustuse pildi fotode hulka, kui seda soovid."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
