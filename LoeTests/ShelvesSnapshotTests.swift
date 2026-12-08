@@ -31,4 +31,31 @@ struct ShelvesSnapshotTests {
         // A window, for the progress bar and the rows of covers.
         try Snapshot.verify(list.padding(20), named: "shelves", look: look, on: .window)
     }
+
+    /// Noon in Greenwich in the middle of a year, which is the same year anywhere.
+    private static func finished(_ year: Int, month: Int = 6) -> Date {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        return calendar.date(from: DateComponents(year: year, month: month, day: 15, hour: 12))!
+    }
+
+    private static func read(_ title: String, by author: String, finished: Date?, rating: Int? = nil) -> ShelvedBook {
+        let book = Self.book(title, by: author, on: .read)
+        book.finishedAt = finished
+        book.rating = rating
+        return book
+    }
+
+    // Two books in one year, one in the year before, and one with no finish date.
+    private static let readShelf = [
+        read("Nukitsamees", by: "Oskar Luts", finished: finished(2026, month: 3), rating: 4),
+        read("Rehepapp, ehk, November", by: "Andrus Kivirähk", finished: finished(2026, month: 9)),
+        read("Keisri hull", by: "Jaan Kross", finished: finished(2025), rating: 5),
+        read("Tõde ja õigus", by: "A. H. Tammsaare", finished: nil),
+    ]
+
+    @Test(arguments: Snapshot.Look.all)
+    func theReadShelfByYear(look: Snapshot.Look) throws {
+        try Snapshot.verify(ReadByYearList(books: Self.readShelf) { _ in }.padding(20), named: "read-by-year", look: look)
+    }
 }
