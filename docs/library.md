@@ -98,7 +98,8 @@ there is a photo. [`Covers`](../Loe/Shared/Covers/Covers.swift) loads them:
   the title. EPIK also holds text it took from elsewhere, which can be another
   book's, and that is left out.
 - **Where.** A book's own page and the shelves ask for its cover. Where books
-  are listed, in search results, the rows of covers on a page and Read next,
+  are listed, in search results, the books under a tag, the rows of covers on
+  a page and Read next,
   [`ListedCover`](../Loe/Shared/UI/ListedCover.swift) shows the cover the
   phone already has and asks only by Open Library's cover id. Lookups by
   ISBN, for a book from Open Library with no cover id, wait for the page and
