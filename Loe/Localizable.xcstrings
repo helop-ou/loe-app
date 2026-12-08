@@ -1711,6 +1711,16 @@
         }
       }
     },
+    "Most often published first": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enim välja antud eespool"
+          }
+        }
+      }
+    },
     "Moving": {
       "localizations": {
         "et": {
