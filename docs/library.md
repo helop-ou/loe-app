@@ -470,6 +470,8 @@ shelves, and the sheet says that only the reader sees it.
   the review deletes both, so the other does not take its place.
 - **Removing the book.** A book with a review asks before it is removed, and
   its reviews go with it.
+- **In the export.** The file of the shelves carries each book's review in its
+  row (see [Export](#export)).
 
 ## Sharing a review
 
@@ -517,13 +519,25 @@ way out.
   `Exclusive Shelf` are Goodreads' own names, written its way, so anything
   that reads a Goodreads export reads Loe's. Loe's own follow: `Subtitle`,
   `Language`, `Date Started`, `Current Page`, `Source`, `ESTER Record` and
-  `Open Library Key`. Never rename or reorder a column: a file exported today
-  has to read back.
+  `Open Library Key`. The review comes last: `My Review`, Goodreads' name for
+  the reader's words, then Loe's `Feelings`, `Surprising Ending`,
+  `Would Recommend` and `Date Reviewed`. Never rename or reorder a column, and
+  add a new one at the end: a file exported today has to read back.
 - **Values.** A shelf is `currently-reading`, `to-read` or `read`, as
   Goodreads has them, and `set-aside` or `did-not-finish`. A day is
   `2026/11/27`, where the reader is. The first author is the `Author` and the
   rest are `Additional Authors`. `Source` is `catalogue`, `openLibrary` or
   `hand`. A book with no rating, date or ISBN leaves the field empty.
+- **Reviews.** A book's row carries the review its page shows, the one edited
+  last when two devices left two. `My Review` is the reader's words, line
+  breaks and all. `Feelings` lists the feelings picked, in the order the
+  question offers them, such as `moving, gripping`. `Surprising Ending` is
+  `yes`, `aLittle` or `no`, and `Would Recommend` is `yes`, `maybe` or `no`.
+  These are the IDs Loe stores, never the words it shows, so a file reads
+  back whatever language Loe shows. A feeling this version does not know is
+  left out. `Date Reviewed` is the day the review was written, not the day it
+  was last changed. A book with no review, or a question left unanswered,
+  leaves the field empty.
 - **For a spreadsheet.** The file starts with a byte order mark, so õ and ä
   read as they are, and ends each line with a carriage return and a line
   feed. A field with a comma, a quote or a line break is quoted. An ISBN is
