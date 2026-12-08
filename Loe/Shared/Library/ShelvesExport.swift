@@ -2,8 +2,8 @@ import Foundation
 
 /// The reader's shelves as one CSV file, a row for each book, made on the phone.
 /// The columns Goodreads also has carry its names and its way of writing them, so
-/// a tool that reads a Goodreads export reads this, and Loe's own columns follow
-/// them. See docs/library.md, "Export".
+/// a tool that reads a Goodreads export reads this. Loe's own columns follow
+/// them, and a column added later goes at the end. See docs/library.md, "Export".
 nonisolated enum ShelvesExport {
     /// One shelved book, as much of it as the file keeps.
     struct Book: Equatable, Sendable {
@@ -24,6 +24,10 @@ nonisolated enum ShelvesExport {
         var source = ShelvedBook.Source.catalogue
         var erbID = ""
         var openLibraryKey: String?
+        /// The review its page shows: the reader's words, their answers and the day it was written.
+        var review: String?
+        var answers = ReviewAnswers()
+        var reviewed: Date?
     }
 
     /// Never rename or reorder these: a file exported today has to read back.
@@ -31,6 +35,7 @@ nonisolated enum ShelvesExport {
         "Title", "Author", "Additional Authors", "ISBN13", "My Rating", "Number of Pages", "Year Published",
         "Date Read", "Date Added", "Exclusive Shelf", "Subtitle", "Language", "Date Started", "Current Page",
         "Source", "ESTER Record", "Open Library Key",
+        "My Review", "Feelings", "Surprising Ending", "Would Recommend", "Date Reviewed",
     ]
 
     /// Goodreads' words for its three shelves, and Loe's two more in the same style.
@@ -56,6 +61,10 @@ nonisolated enum ShelvesExport {
         let authors = (book.authors ?? "").split(separator: ";").map { $0.trimmingCharacters(in: .whitespaces) }
         func day(_ date: Date?) -> String { date.map { Self.day($0, in: timeZone) } ?? "" }
         func number(_ value: Int?) -> String { value.map(String.init) ?? "" }
+        // The stored IDs, never the words shown, so the file reads back in either language.
+        func ids(_ question: ReviewQuestion) -> String {
+            book.answers.chosen(for: question).map(\.rawValue).joined(separator: ", ")
+        }
         return [
             text(book.title),
             text(authors.first ?? ""),
@@ -74,6 +83,11 @@ nonisolated enum ShelvesExport {
             book.source.rawValue,
             text(book.erbID),
             text(book.openLibraryKey ?? ""),
+            text(book.review ?? ""),
+            ids(.feeling),
+            ids(.ending),
+            ids(.recommend),
+            day(book.reviewed),
         ].map(field)
     }
 
@@ -132,5 +146,29 @@ extension ShelvesExport.Book {
             shelf: book.shelf, added: book.addedAt, started: book.startedAt, finished: book.finishedAt,
             source: book.source, erbID: book.erbID, openLibraryKey: book.openLibraryKey
         )
+    }
+}
+
+extension ShelvesExport {
+    /// Each book with the review its page shows, the one edited last.
+    static func books(_ shelved: [ShelvedBook], reviews: [Review]) -> [Book] {
+        // Asking every review about every book is slow on a big library, so each
+        // book asks only the reviews that share one of the keys `isAbout` matches by.
+        var byKey: [String: [Review]] = [:]
+        for review in reviews {
+            for key in [review.workKey, review.erbID, review.openLibraryKey ?? ""] where !key.isEmpty {
+                byKey[key, default: []].append(review)
+            }
+        }
+        return shelved.map { shelvedBook in
+            let keys = [shelvedBook.workKey, shelvedBook.erbID, shelvedBook.openLibraryRecord?.workKey ?? ""]
+            var book = Book(shelvedBook)
+            if let review = Review.latest(of: shelvedBook, among: keys.flatMap { byKey[$0, default: []] }) {
+                book.review = review.text
+                book.answers = review.answers
+                book.reviewed = review.writtenAt
+            }
+            return book
+        }
     }
 }

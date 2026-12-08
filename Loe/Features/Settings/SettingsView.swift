@@ -12,6 +12,7 @@ struct SettingsView: View {
     @Query private var tastes: [Taste]
     @Query private var chosen: [ChosenPlace]
     @Query private var books: [ShelvedBook]
+    @Query private var reviews: [Review]
     @State private var choosingPlaces = false
     @State private var retakingQuiz = false
     // The system's Edit button and Delete action have no Estonian, as iOS has no
@@ -110,7 +111,7 @@ struct SettingsView: View {
             }
 
             Section {
-                ExportRow(books: books.map(ShelvesExport.Book.init))
+                ExportRow(books: ShelvesExport.books(books, reviews: reviews))
                     .listRowBackground(Color.loeCard)
             } header: {
                 SettingsHeading("Your shelves")
