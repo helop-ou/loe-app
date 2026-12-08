@@ -19,6 +19,8 @@ struct RatingStars: View {
                     }
             }
         }
+        // Stars that only show a rating leave a tap to the button around them.
+        .allowsHitTesting(onRate != nil)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Rating"))
         .accessibilityValue(rating.map { Text("\($0) of 5 stars") } ?? Text("Not rated"))

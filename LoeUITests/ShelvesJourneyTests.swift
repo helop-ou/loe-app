@@ -66,8 +66,13 @@ final class ShelvesJourneyTests: JourneyTestCase {
         XCTAssertTrue(app.navigationBars["Read"].waitForExistence(timeout: 5))
         let year = Calendar.current.component(.year, from: .now)
         XCTAssertTrue(app.staticTexts["\(year), 1 book"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Keisri hull'")).firstMatch.exists)
+        let rated = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Keisri hull'")).firstMatch
+        XCTAssertTrue(rated.exists)
         attach("shelves-shelf", app)
+
+        // A rated book opens too: its stars here only show the rating.
+        rated.tap()
+        XCTAssertTrue(app.buttons["Shelf: Read"].waitForExistence(timeout: 5))
     }
 
     /// A book shelved as read was finished today, until the reader says when.
