@@ -20,6 +20,7 @@ struct BookView: View {
     @State private var originalAsked: OriginalQuestion?
     @State private var originalLookup = OriginalLookup.offered
     @State private var openedOriginal: CatalogueWork?
+    @State private var openedTag: TaggedBooksView.Tag?
     var openLibrary = OpenLibrary.live
     var covers = Covers.live
     @Query private var shelves: [ShelvedBook]
@@ -109,7 +110,7 @@ struct BookView: View {
                     ReviewSection(book: book)
                 }
                 if let tags = details?.tags, !tags.isEmpty {
-                    BookTagList(tags: tags)
+                    BookTagList(tags: tags) { openedTag = TaggedBooksView.Tag(heading: $0, language: newest.language) }
                 }
                 if let description {
                     BookDescription(text: description.text, source: description.source)
@@ -209,6 +210,7 @@ struct BookView: View {
             }
         }
         .navigationDestination(item: $openedOriginal) { BookView(work: $0) }
+        .navigationDestination(item: $openedTag) { TaggedBooksView(tag: $0) }
         // What the book is about: Open Library's words for a book from abroad, and
         // ESTER's own summary for a catalogue book that has one. With no network it
         // says nothing.
@@ -462,26 +464,30 @@ struct OriginalCard: View {
 }
 
 /// What kind of book it is, as small labels that wrap onto as many rows as they
-/// need. See `BookTags`.
+/// need, each opening the books under it. See `BookTags`.
 struct BookTagList: View {
     /// Headings as the bibliography spells them.
     let tags: [String]
+    /// Opens the books under a heading, as the bibliography spells it.
+    let open: (String) -> Void
 
     @Environment(\.locale) private var locale
 
     var body: some View {
         WrappingRows(spacing: 8) {
             ForEach(tags, id: \.self) { tag in
-                Text(HeadingName.of(tag, in: locale))
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(.loeInk)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(.loeCard, in: .rect(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.loeHairline))
+                Button { open(tag) } label: {
+                    Text(HeadingName.of(tag, in: locale))
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(.loeInk)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(.loeCard, in: .rect(cornerRadius: 10))
+                        .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.loeHairline))
+                }
+                .buttonStyle(.plain)
             }
         }
-        .accessibilityElement(children: .combine)
     }
 }
 

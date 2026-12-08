@@ -77,7 +77,7 @@ struct BookSnapshotTests {
         let tags = BookTagList(tags: [
             "biograafilised romaanid", "ajaloolised romaanid", "mälestused",
             "inimese evolutsioon", "Teine maailmasõda, 1939-1945", "kultuuriantropoloogia",
-        ])
+        ]) { _ in }
         // From the leading edge, as the page's column lays them out.
         try Snapshot.verify(
             tags.frame(maxWidth: .infinity, alignment: .leading).padding(20), named: "book-tags", look: look, on: .window

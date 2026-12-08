@@ -27,6 +27,12 @@ extension View {
     func loeNavigationTitle(_ title: LocalizedStringResource) -> some View {
         modifier(FollowingTitle(title: title))
     }
+
+    /// A title already in the language Loe is showing, such as a heading's name, which
+    /// the screen gives again when the language changes.
+    func loeNavigationTitle(verbatim title: String) -> some View {
+        navigationTitle(title)
+    }
 }
 
 private struct FollowingTitle: ViewModifier {
