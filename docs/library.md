@@ -401,6 +401,13 @@ stop without an update.
 - Reading a book twice is not handled. A book has one start and one finish:
   read again, it keeps the dates of the first reading until the reader
   changes them.
+- The Read shelf lists its books by the year each was finished, in the
+  reader's calendar and time zone, newest year first, and says how many each
+  year has. Within a year the latest finish comes first, and books finished
+  at the same moment go by title. Books with no finish date come last, under
+  "No date", most recently changed first
+  ([`ReadByYear`](../Loe/Features/Shelves/ReadByYear.swift)). Every other
+  shelf lists the most recently changed first.
 - Ratings are one to five stars, or none. The page stays between zero and the
   page count.
 - Removing a book asks first when it keeps something of the reader's: a
@@ -538,7 +545,8 @@ and `ExportJourneyTests` sees the share sheet handed the file.
 
 `ShelvedBookTests`, `ShelvedEnteredBookTests`, `ShelvedOpenLibraryBookTests`
 and `TasteTests` cover the rules on an in-memory store, `ReadingDatesTests`
-the rules for the dates, `CloudSyncTests` the
+the rules for the dates, `ReadByYearTests` the order of the Read shelf,
+`CloudSyncTests` the
 iCloud status, and `AddBookJourneyTests` adds, edits and removes a book by
 hand in the app. `ReviewTests` covers the rules for reviews,
 `ReviewSnapshotTests` draws one on a book's page, and `ReviewJourneyTests`
