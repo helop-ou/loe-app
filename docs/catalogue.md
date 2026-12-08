@@ -103,7 +103,11 @@ A book's page asks `Catalogue.details(for:)` for the rest of what it shows:
   [`HeadingName`](../Loe/Shared/Catalogue/HeadingName.swift) gives the
   commonest genres an English name for when Loe is in English, and any other
   heading reads there as the bibliography has it. A book the catalogue doesn't
-  hold has no tags.
+  hold has no tags. Tapping a tag lists up to 100 books under that heading,
+  as a genre or a subject, in the language of the book's newest edition, the
+  most often published first. Each counts only its editions under the
+  heading. `Catalogue.works(underHeading:language:limit:)` has the rule, and
+  `CatalogueHeadingTests` and `TagJourneyTests` pin it.
 - **Editions**: every edition with the work's title and lead author. A book
   opened from a shelf may carry a title or authors the catalogue has since
   corrected. When nothing matches them, the work is found by its record number
