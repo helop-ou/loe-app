@@ -60,9 +60,12 @@ final class ShelvesJourneyTests: JourneyTestCase {
         XCTAssertFalse(app.staticTexts["p. 212 of 352"].exists)
         attach("shelves-read", app)
 
-        // A shelf's heading opens the whole shelf.
+        // A shelf's heading opens the whole shelf, and Read lists it by the year
+        // each book was finished.
         app.buttons["Read, 1"].tap()
         XCTAssertTrue(app.navigationBars["Read"].waitForExistence(timeout: 5))
+        let year = Calendar.current.component(.year, from: .now)
+        XCTAssertTrue(app.staticTexts["\(year), 1 book"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Keisri hull'")).firstMatch.exists)
         attach("shelves-shelf", app)
     }
@@ -126,6 +129,14 @@ final class ShelvesJourneyTests: JourneyTestCase {
         app.buttons["Save"].tap()
         XCTAssertTrue(finished.waitForNonExistence(timeout: 5))
         XCTAssertTrue(started.exists)
+
+        // Without a finish the book is listed under no year.
+        app.tabBars.buttons["Shelves"].tap()
+        app.buttons["Read, 1"].tap()
+        XCTAssertTrue(app.staticTexts["No date, 1 book"].waitForExistence(timeout: 5))
+        attach("shelves-shelf-no-date", app)
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'Keisri hull'")).firstMatch.tap()
+        XCTAssertTrue(started.waitForExistence(timeout: 5))
     }
 
     /// A book that is only on a shelf has nothing of the reader's to lose, so
