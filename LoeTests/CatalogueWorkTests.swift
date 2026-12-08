@@ -43,4 +43,15 @@ struct CatalogueWorkTests {
         let works = CatalogueWork.ranked(once + often, query: "rehep")
         #expect(works.first?.authors == "Andrus Kivirähk")
     }
+
+    /// A title of signs alone folds to nothing, as an empty search does, and is no
+    /// exact match for it.
+    @Test func groupingRanksATitleWithNoLettersByItsEditions() {
+        let works = CatalogueWork.grouped([
+            edition(1, "§", by: nil, in: 2004),
+            edition(2, "Kevade", by: "Oskar Luts", in: 1912),
+            edition(3, "Kevade", by: "Oskar Luts", in: 1965),
+        ])
+        #expect(works.map(\.title) == ["Kevade", "§"])
+    }
 }
