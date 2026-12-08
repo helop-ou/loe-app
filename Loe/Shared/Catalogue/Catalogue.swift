@@ -228,6 +228,22 @@ actor Catalogue {
         return Array(CatalogueWork.grouped(editions).prefix(limit))
     }
 
+    /// Books under a genre or subject heading of this name, in one language or in every
+    /// language when it is nil, the most often published first. What a book's tag lists.
+    func works(underHeading name: String, language: String?, limit: Int) throws -> [CatalogueWork] {
+        // In the order the catalogue holds them, so books published as often keep their places.
+        let editions = try database.rows(
+            """
+            SELECT \(Self.columns) FROM edition e WHERE e.id IN (
+              SELECT eh.edition_id FROM edition_heading eh JOIN heading h ON h.id = eh.heading_id WHERE h.name = ?)
+            \(language == nil ? "" : "AND e.language = ?") ORDER BY e.id
+            """,
+            [.text(name)] + (language.map { [.text($0)] } ?? []),
+            map: Self.edition
+        )
+        return Array(CatalogueWork.grouped(editions).prefix(limit))
+    }
+
     /// The book that comes after this one, and the series they share.
     struct SeriesNext: Sendable, Hashable {
         let work: CatalogueWork
