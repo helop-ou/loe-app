@@ -48,6 +48,14 @@ struct JourneyCatalogueTests {
         #expect(details.similar.allSatisfy { $0.reason == "koolijutud" })
     }
 
+    /// The tag journey opens „Kevade“'s school stories and another book under them.
+    @Test func kevadesSchoolStoriesListAnotherBook() async throws {
+        let details = try await catalogue.details(for: found("kevade luts"))
+        #expect(details.tags.contains("koolijutud"))
+        let works = try await catalogue.works(underHeading: "koolijutud", language: "est", limit: 100)
+        #expect(works.contains { $0.title == "Palun, härra õpetaja!" })
+    }
+
     /// Read next keeps one suggestion for later and still has another to show.
     @Test func kevadeLeadsToSeveralBooks() async throws {
         let details = try await catalogue.details(for: found("kevade luts"))
