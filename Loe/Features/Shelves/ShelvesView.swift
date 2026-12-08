@@ -40,7 +40,11 @@ struct ShelvesView: View {
                 }
             }
             .navigationDestination(for: CatalogueWork.self) { BookView(work: $0) }
-            .navigationDestination(for: Shelf.self) { ShelfListView(shelf: $0) }
+            .navigationDestination(for: Shelf.self) { shelf in
+                ShelfListView(shelf: shelf) { book in
+                    path.append(book.work)
+                }
+            }
         }
     }
 }
@@ -152,13 +156,16 @@ private struct ShelfRail: View {
     }
 }
 
-/// Every book on one shelf, most recently changed first.
+/// Every book on one shelf, most recently changed first. Read lists them by the
+/// year each was finished.
 struct ShelfListView: View {
     let shelf: Shelf
+    let open: (ShelvedBook) -> Void
     @Query private var books: [ShelvedBook]
 
-    init(shelf: Shelf) {
+    init(shelf: Shelf, open: @escaping (ShelvedBook) -> Void) {
         self.shelf = shelf
+        self.open = open
         let name = shelf.rawValue
         _books = Query(
             filter: #Predicate<ShelvedBook> { $0.shelfName == name },
@@ -169,28 +176,87 @@ struct ShelfListView: View {
 
     var body: some View {
         ScrollView {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 16, alignment: .top)], spacing: 20) {
-                ForEach(books) { book in
-                    NavigationLink(value: book.work) {
-                        VStack(alignment: .leading, spacing: 6) {
-                            ShelvedBookCover(book: book, width: 100)
-                            Text(book.title)
-                                .font(.subheadline)
-                                .foregroundStyle(.loeInk)
-                                .lineLimit(2)
-                            if let rating = book.rating {
-                                RatingStars(rating: rating, size: 11)
-                            }
-                        }
-                        .frame(width: 100, alignment: .leading)
-                    }
-                    .buttonStyle(.plain)
+            Group {
+                if shelf == .read {
+                    ReadByYearList(books: books, open: open)
+                } else {
+                    ShelfGrid(books: books, open: open)
                 }
             }
             .padding(20)
         }
         .background(.loeBackground)
         .loeNavigationTitle(shelf.name)
+    }
+}
+
+/// The Read shelf under a heading for each year, with how many books it has.
+/// Opening a book is left to the screen, so that a snapshot can draw this.
+struct ReadByYearList: View {
+    let books: [ShelvedBook]
+    let open: (ShelvedBook) -> Void
+
+    var body: some View {
+        LazyVStack(alignment: .leading, spacing: 28) {
+            ForEach(ReadByYear.sections(of: books)) { section in
+                VStack(alignment: .leading, spacing: 12) {
+                    YearHeader(year: section.year, count: section.books.count)
+                    ShelfGrid(books: section.books, open: open)
+                }
+            }
+        }
+    }
+}
+
+private struct YearHeader: View {
+    let year: Int?
+    let count: Int
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        // The count goes under the year at the largest text sizes, where beside
+        // "No date" there is no room.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
+        layout {
+            // Verbatim, or English would write the year as "2,026".
+            (year.map { Text(verbatim: String($0)) } ?? Text("No date"))
+                .loeHeading(.section)
+                .foregroundStyle(.loeInk)
+            Text("\(count) books")
+                .foregroundStyle(.loeSecondary)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
+private struct ShelfGrid: View {
+    let books: [ShelvedBook]
+    let open: (ShelvedBook) -> Void
+
+    var body: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 16, alignment: .topLeading)], spacing: 20) {
+            ForEach(books) { book in
+                Button {
+                    open(book)
+                } label: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        ShelvedBookCover(book: book, width: 100)
+                        Text(book.title)
+                            .font(.subheadline)
+                            .foregroundStyle(.loeInk)
+                            .lineLimit(2)
+                        if let rating = book.rating {
+                            RatingStars(rating: rating, size: 11)
+                        }
+                    }
+                    .frame(width: 100, alignment: .leading)
+                }
+                .buttonStyle(.plain)
+            }
+        }
     }
 }
 
