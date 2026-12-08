@@ -37,7 +37,8 @@ nonisolated struct CatalogueWork: Identifiable, Hashable, Sendable {
             let group = groups[key]!
             let editions = group.map(\.edition).sorted { ($0.year ?? 0) > ($1.year ?? 0) }
             let best = group.map(\.score).min()!
-            let exact = CatalogueQuery.folded(editions[0].title) == typed
+            // A title of signs alone, such as „§“, folds to nothing, as nothing typed does.
+            let exact = !typed.isEmpty && CatalogueQuery.folded(editions[0].title) == typed
             return (CatalogueWork(id: key, editions: editions), exact, best - 2 * log(Double(editions.count)))
         }
         return ranked
